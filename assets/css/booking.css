@@ -1,0 +1,509 @@
+/* ================================================================
+   BOOKING PAGE — booking.css
+   Booking-specific styles only.
+   Shared styles (header, footer, nav) live in style.css
+================================================================ */
+
+/* ================================================================
+   PAGE BANNER
+================================================================ */
+.page-banner {
+    background: linear-gradient(135deg, #0c2d48 0%, #1A3666 60%, #26508a 100%);
+    padding: 70px 20px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .page-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      45deg,
+      rgba(255,255,255,0.015) 0px,
+      rgba(255,255,255,0.015) 1px,
+      transparent 1px,
+      transparent 60px
+    );
+  }
+  
+  .page-banner h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 10px;
+    letter-spacing: 1px;
+    position: relative;
+  }
+  
+  .page-banner p {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.75);
+    margin: 0;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    position: relative;
+  }
+  
+  .breadcrumb {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 16px;
+    position: relative;
+  }
+  
+  .breadcrumb a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  
+  .breadcrumb a:hover { color: #fff; }
+  .breadcrumb span { margin: 0 6px; }
+  
+  
+  /* ================================================================
+     BOOKING LAYOUT
+  ================================================================ */
+  .booking-wrapper {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 50px 20px 80px;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 35px;
+    align-items: start;
+  }
+  
+  /* Step label row */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  
+  .section-label .step-num {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    background: #1A3666;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  
+  .section-label h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #0c2d48;
+    margin: 0;
+  }
+  
+  /* Card block */
+  .card-block {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 30px 28px;
+    box-shadow: 0 4px 24px rgba(26,54,102,0.08);
+    margin-bottom: 28px;
+  }
+  
+  
+  /* ================================================================
+     STEP 1 — DATES & GUESTS
+  ================================================================ */
+  .dates-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+  
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  .field-group label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #1A3666;
+  }
+  
+  .field-group input,
+  .field-group select,
+  .field-group textarea {
+    padding: 11px 14px;
+    border: 1.5px solid #d8e2f0;
+    border-radius: 8px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.95rem;
+    color: #333;
+    background: #f9fbff;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    outline: none;
+    width: 100%;
+  }
+  
+  .field-group input:focus,
+  .field-group select:focus,
+  .field-group textarea:focus {
+    border-color: #1A3666;
+    box-shadow: 0 0 0 3px rgba(26,54,102,0.1);
+    background: #fff;
+  }
+  
+  .field-group textarea {
+    resize: vertical;
+    min-height: 90px;
+  }
+  
+  .nights-badge {
+    display: none;
+    background: #e8f0fc;
+    color: #1A3666;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-top: 14px;
+    width: fit-content;
+  }
+  
+  .nights-badge.visible { display: block; }
+  
+  
+  /* ================================================================
+     STEP 2 — ROOM SELECTION
+  ================================================================ */
+  .rooms-scroll {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 18px;
+  }
+  
+  .room-option {
+    border: 2px solid #e0e8f5;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    background: #fff;
+    position: relative;
+  }
+  
+  .room-option:hover {
+    border-color: #1A3666;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(26,54,102,0.12);
+  }
+  
+  .room-option.selected {
+    border-color: #1A3666;
+    box-shadow: 0 0 0 3px rgba(26,54,102,0.15);
+  }
+  
+  /* Checkmark badge on selected */
+  .room-option.selected::after {
+    content: '✓';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 26px;
+    height: 26px;
+    background: #1A3666;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  
+  .room-img-placeholder {
+    width: 100%;
+    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .room-img-placeholder span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 2px;
+  }
+  
+  .room-option-body {
+    padding: 14px 14px 16px;
+  }
+  
+  .room-option-body h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0c2d48;
+    margin: 0 0 4px;
+  }
+  
+  .room-desc {
+    font-size: 0.78rem;
+    color: #777;
+    margin: 0 0 10px;
+    line-height: 1.4;
+  }
+  
+  .room-price {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #1A3666;
+  }
+  
+  .room-price span {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: #999;
+  }
+  
+  
+  /* ================================================================
+     STEP 3 — GUEST DETAILS
+  ================================================================ */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  
+  .form-grid .full-width {
+    grid-column: 1 / -1;
+  }
+  
+  
+  /* ================================================================
+     SIDEBAR — BOOKING SUMMARY
+  ================================================================ */
+  .summary-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px 24px;
+    box-shadow: 0 4px 24px rgba(26,54,102,0.08);
+    position: sticky;
+    top: 90px; /* clears the sticky header */
+  }
+  
+  .summary-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #0c2d48;
+    margin: 0 0 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #eef2f8;
+  }
+  
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 13px;
+    font-size: 0.88rem;
+  }
+  
+  .summary-row .s-label {
+    color: #888;
+    font-weight: 400;
+  }
+  
+  .summary-row .s-value {
+    color: #0c2d48;
+    font-weight: 600;
+    text-align: right;
+    max-width: 160px;
+  }
+  
+  .summary-divider {
+    border: none;
+    border-top: 1px dashed #dde4f0;
+    margin: 16px 0;
+  }
+  
+  .summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+  }
+  
+  .summary-total .total-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0c2d48;
+  }
+  
+  .summary-total .total-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1A3666;
+  }
+  
+  .summary-note {
+    font-size: 0.75rem;
+    color: #aaa;
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+  
+  .summary-empty {
+    text-align: center;
+    padding: 20px 0;
+    color: #bbb;
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+  
+  .summary-empty svg {
+    display: block;
+    margin: 0 auto 12px;
+    opacity: 0.3;
+  }
+  
+  /* WhatsApp button */
+  .whatsapp-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 14px 20px;
+    background: #25D366;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Jost', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    margin-top: 22px;
+    transition: background 0.25s ease, transform 0.2s ease;
+  }
+  
+  .whatsapp-btn:hover {
+    background: #1aab52;
+    transform: translateY(-2px);
+  }
+  
+  /* Or divider */
+  .or-divider {
+    text-align: center;
+    font-size: 0.75rem;
+    color: #ccc;
+    margin: 14px 0;
+    position: relative;
+  }
+  
+  .or-divider::before,
+  .or-divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 40%;
+    height: 1px;
+    background: #eee;
+  }
+  
+  .or-divider::before { left: 0; }
+  .or-divider::after  { right: 0; }
+  
+  /* Call button */
+  .call-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 20px;
+    background: transparent;
+    color: #1A3666;
+    border: 2px solid #1A3666;
+    border-radius: 10px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s ease;
+  }
+  
+  .call-btn:hover {
+    background: #1A3666;
+    color: #fff;
+  }
+  
+  
+  /* ================================================================
+     TOAST
+  ================================================================ */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #1A3666;
+    color: #fff;
+    padding: 13px 26px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    z-index: 9999;
+    transition: transform 0.35s ease;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.2);
+    white-space: nowrap;
+  }
+  
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+  
+  
+  /* ================================================================
+     RESPONSIVE
+  ================================================================ */
+  @media (max-width: 900px) {
+    .booking-wrapper {
+      grid-template-columns: 1fr;
+    }
+    .summary-card {
+      position: static;
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .page-banner h1   { font-size: 2rem; }
+    .dates-grid       { grid-template-columns: 1fr 1fr; }
+    .dates-grid .field-group:last-child { grid-column: 1 / -1; }
+    .form-grid        { grid-template-columns: 1fr; }
+    .booking-wrapper  { padding: 30px 15px 60px; }
+    .rooms-scroll     { grid-template-columns: 1fr 1fr; }
+  }
+  
+  @media (max-width: 420px) {
+    .rooms-scroll { grid-template-columns: 1fr; }
+  }
